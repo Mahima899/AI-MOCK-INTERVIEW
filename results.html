@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results - InterviewAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-wrapper { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+    .results-hero {
+      text-align: center;
+      padding: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .results-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(0,212,170,0.05));
+    }
+
+    .score-big {
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 1rem 0;
+      position: relative;
+    }
+
+    .grade-label {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .results-meta {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+
+    .meta-item {
+      text-align: center;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 1.5rem;
+    }
+
+    .meta-value { font-size: 1.3rem; font-weight: 700; }
+    .meta-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .answer-review {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .answer-review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .answer-review-header:hover { background: var(--bg-card2); }
+
+    .q-num {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-light);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .q-preview { font-weight: 600; font-size: 0.95rem; }
+
+    .review-score {
+      font-size: 1.5rem;
+      font-weight: 800;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .answer-review-body {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .answer-review-body.open { display: block; }
+
+    .review-section { margin-bottom: 1rem; }
+
+    .review-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .review-section-content {
+      background: var(--bg-card2);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .review-section-content.user-ans { color: var(--text-primary); }
+    .review-section-content.model-ans { border: 1px solid rgba(108,99,255,0.2); color: var(--text-secondary); }
+
+    .feedback-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 0.8rem;
+    }
+
+    .feedback-bar.good { background: rgba(76,175,80,0.08); border: 1px solid rgba(76,175,80,0.2); }
+    .feedback-bar.ok { background: rgba(255,167,38,0.08); border: 1px solid rgba(255,167,38,0.2); }
+    .feedback-bar.bad { background: rgba(244,67,54,0.08); border: 1px solid rgba(244,67,54,0.2); }
+
+    .chevron { transition: transform 0.3s; display: inline-block; }
+    .chevron.open { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <div class="bg-blob bg-blob-1"></div>
+
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">🎯 Interview<span style="color:var(--primary);">AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">Practice Again 🚀</button>
+  </nav>
+
+  <div class="page-wrapper">
+    <div id="loading" style="text-align:center;padding:3rem;">
+      <div class="spinner"></div>
+      <p style="color:var(--text-secondary);margin-top:1rem;">Loading your results...</p>
+    </div>
+
+    <div id="results-content" class="hidden">
+      <!-- Hero Score -->
+      <div class="results-hero">
+        <div style="position:relative;">
+          <div style="font-size:0.85rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.1em;">Interview Complete</div>
+          <div class="score-big" id="r-score">0%</div>
+          <div class="grade-label" id="r-grade">Loading...</div>
+          <div class="results-meta">
+            <div class="meta-item">
+              <div class="meta-value" id="r-category">-</div>
+              <div class="meta-label">Category</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-value" id="r-questions">-</div>
+              <div class="meta-label">Questions</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-value" id="r-difficulty">-</div>
+              <div class="meta-label">Difficulty</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-value" id="r-date">-</div>
+              <div class="meta-label">Date</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Reviews -->
+      <div class="section-title">📋 Detailed Review</div>
+      <div id="answers-list"></div>
+
+      <!-- Actions -->
+      <div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-lg" onclick="window.location.href='dashboard.html'">Start New Interview 🚀</button>
+        <button class="btn btn-secondary btn-lg" onclick="window.print()">🖨️ Print Results</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/results.js"></script>
+</body>
+</html>

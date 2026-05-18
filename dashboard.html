@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - InterviewAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-wrapper { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+    .welcome-section {
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(0,212,170,0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .welcome-section h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .welcome-section h1 span { color: var(--primary-light); }
+
+    .welcome-section p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .category-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .category-card:hover::before { opacity: 1; }
+
+    .cat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .cat-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .cat-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .cat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .history-list { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .history-item {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all 0.2s;
+    }
+
+    .history-item:hover {
+      border-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .history-info { display: flex; align-items: center; gap: 0.8rem; flex: 1; }
+
+    .history-cat { font-size: 1.5rem; }
+
+    .history-name { font-weight: 600; font-size: 0.95rem; }
+    .history-date { font-size: 0.8rem; color: var(--text-secondary); }
+
+    .history-score {
+      font-size: 1.4rem;
+      font-weight: 800;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .score-high { color: var(--success); }
+    .score-mid { color: var(--warning); }
+    .score-low { color: var(--danger); }
+
+    /* Setup Modal */
+    .setup-form .difficulty-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .diff-opt {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .diff-opt:hover { border-color: var(--primary); }
+    .diff-opt.selected { border-color: var(--primary); background: rgba(108,99,255,0.1); }
+    .diff-opt.easy.selected { border-color: var(--success); background: rgba(76,175,80,0.1); }
+    .diff-opt.hard.selected { border-color: var(--danger); background: rgba(244,67,54,0.1); }
+  </style>
+</head>
+<body>
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">🎯 Interview<span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="#" onclick="showHistory()">History</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <span id="user-name" style="color:var(--text-secondary);font-size:0.9rem;"></span>
+      <button class="btn btn-secondary" onclick="logout()" style="padding:0.4rem 0.8rem;font-size:0.85rem;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <!-- Welcome -->
+    <div class="welcome-section">
+      <div>
+        <h1>Hey, <span id="welcome-name">there</span>! 👋</h1>
+        <p>Ready for your next mock interview? Choose a category to begin.</p>
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">
+        Start Interview 🚀
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-interviews">0</div>
+        <div class="stat-label">Total Interviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-questions">0</div>
+        <div class="stat-label">Questions Answered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-avg">0%</div>
+        <div class="stat-label">Average Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-best">0%</div>
+        <div class="stat-label">Best Score</div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div id="categories-section">
+      <div class="section-title">📂 Choose Interview Category</div>
+      <div class="category-grid" id="category-grid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Recent History -->
+    <div id="history-section">
+      <div class="section-title">📋 Recent Interviews</div>
+      <div class="history-list" id="history-list">
+        <div style="color:var(--text-secondary);font-size:0.9rem;padding:1rem;">No interviews yet. Start your first one above!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setup Modal -->
+  <div class="modal-overlay hidden" id="setup-modal">
+    <div class="modal">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="modal-cat-name">Setup Interview</div>
+          <div style="color:var(--text-secondary);font-size:0.85rem;" id="modal-cat-desc"></div>
+        </div>
+        <button onclick="closeModal()" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:1.2rem;">✕</button>
+      </div>
+
+      <div class="setup-form">
+        <div class="form-group">
+          <label>Difficulty Level</label>
+          <div class="difficulty-opts">
+            <div class="diff-opt easy" onclick="selectDiff('easy')">🟢<br>Easy</div>
+            <div class="diff-opt medium selected" onclick="selectDiff('medium')">🟡<br>Medium</div>
+            <div class="diff-opt hard" onclick="selectDiff('hard')">🔴<br>Hard</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Number of Questions</label>
+          <select class="form-control" id="num-questions">
+            <option value="3">3 Questions (~10 min)</option>
+            <option value="5" selected>5 Questions (~15 min)</option>
+            <option value="8">8 Questions (~25 min)</option>
+            <option value="10">10 Questions (~30 min)</option>
+          </select>
+        </div>
+
+        <div id="modal-alert" class="hidden"></div>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="startInterview()" id="start-btn">
+          🎯 Begin Interview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

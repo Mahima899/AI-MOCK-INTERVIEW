@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mock Interview Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .auth-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 950px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 80px rgba(108, 99, 255, 0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-hero {
+      background: linear-gradient(135deg, #1a1f35, #0d1124);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-hero::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(108,99,255,0.3), transparent);
+      top: -80px;
+      left: -80px;
+      border-radius: 50%;
+    }
+
+    .auth-hero::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(0,212,170,0.2), transparent);
+      bottom: -50px;
+      right: -50px;
+      border-radius: 50%;
+    }
+
+    .hero-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-logo span { color: var(--primary-light); }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .feature-list { list-style: none; position: relative; z-index: 1; }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.6rem 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .feature-list li:last-child { border-bottom: none; }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(108, 99, 255, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .auth-form-area {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      background: var(--bg-card2);
+      border-radius: var(--radius);
+      padding: 4px;
+      margin-bottom: 2rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.6rem;
+      text-align: center;
+      border-radius: calc(var(--radius) - 2px);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      border: none;
+      background: none;
+      font-family: var(--font-main);
+    }
+
+    .auth-tab.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 10px rgba(108, 99, 255, 0.4);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .form-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-hero { display: none; }
+      .auth-form-area { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+
+  <div class="auth-container">
+    <div class="auth-wrapper">
+      <!-- Hero Side -->
+      <div class="auth-hero">
+        <div class="hero-logo">🎯 Interview<span>AI</span></div>
+        <div class="hero-content">
+          <h1>Practice. Improve. <em>Get Hired.</em></h1>
+          <p>AI-powered mock interviews that simulate real job interviews and give instant feedback to help you land your dream job.</p>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <div class="feature-icon">🤖</div>
+            <span>AI-powered instant feedback on every answer</span>
+          </li>
+          <li>
+            <div class="feature-icon">📊</div>
+            <span>Track your progress with detailed analytics</span>
+          </li>
+          <li>
+            <div class="feature-icon">💼</div>
+            <span>6+ job categories with 100+ questions</span>
+          </li>
+          <li>
+            <div class="feature-icon">⏱️</div>
+            <span>Real interview timer and pressure simulation</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Form Side -->
+      <div class="auth-form-area">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+          <button class="auth-tab" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="tab-content active" id="login-tab">
+          <h2 class="form-title">Welcome Back 👋</h2>
+          <p class="form-subtitle">Sign in to continue your interview prep</p>
+
+          <div id="login-alert" class="hidden"></div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" id="login-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" id="login-password" placeholder="Enter password" required>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="handleLogin()" id="login-btn">
+            Sign In →
+          </button>
+
+          <div class="divider">or</div>
+
+          <button class="btn btn-secondary btn-block" onclick="switchTab('register')">
+            Create New Account
+          </button>
+        </div>
+
+        <!-- Register Form -->
+        <div class="tab-content" id="register-tab">
+          <h2 class="form-title">Create Account 🚀</h2>
+          <p class="form-subtitle">Start your free interview preparation</p>
+
+          <div id="register-alert" class="hidden"></div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" id="reg-name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" id="reg-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" id="reg-password" placeholder="Min 6 characters" required>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" class="form-control" id="reg-confirm" placeholder="Repeat password" required>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="handleRegister()" id="register-btn">
+            Create Account →
+          </button>
+
+          <div class="divider">or</div>
+
+          <button class="btn btn-secondary btn-block" onclick="switchTab('login')">
+            Already have an account? Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
